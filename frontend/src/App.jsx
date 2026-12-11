@@ -109,12 +109,28 @@ export default function App() {
   const [rawText, setRawText] = useState("");
   const [auditData, setAuditData] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [loadingSeconds, setLoadingSeconds] = useState(0);
   const [error, setError] = useState("");
   const [sourceMode, setSourceMode] = useState("annotated");
   const [leftTab, setLeftTab] = useState("unclear");
   const [rightTab, setRightTab] = useState("brief");
   const [activePhrase, setActivePhrase] = useState("");
   const [copiedType, setCopiedType] = useState("");
+
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/`, { mode: "no-cors" }).catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (!loading) {
+      setLoadingSeconds(0);
+      return;
+    }
+    const timer = setInterval(() => {
+      setLoadingSeconds((prev) => prev + 1);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [loading]);
 
   useEffect(() => {
     try {
@@ -125,7 +141,7 @@ export default function App() {
         if (parsed.auditData) setAuditData(parsed.auditData);
       }
     } catch {
-      // Ignore storage errors
+      // Storage unavailable
     }
   }, []);
 
@@ -133,7 +149,7 @@ export default function App() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ rawText, auditData }));
     } catch {
-      // Ignore storage errors
+      // Storage unavailable
     }
   }, [rawText, auditData]);
 
@@ -173,7 +189,7 @@ export default function App() {
     } catch (err) {
       setError(
         err.message === "Failed to fetch"
-          ? "Cannot reach BriefReady backend. Make sure FastAPI is running on port 8000."
+          ? "Could not reach the audit server. If the free-tier backend is waking up, wait a few seconds and try again."
           : err.message
       );
     } finally {
@@ -547,7 +563,11 @@ export default function App() {
                   {loading ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      <span>Auditing Scope &amp; Verifying Quotes...</span>
+                      <span>
+                        {loadingSeconds >= 5
+                          ? `Waking server & auditing... (${loadingSeconds}s)`
+                          : "Auditing Scope & Verifying Quotes..."}
+                      </span>
                     </>
                   ) : (
                     <>
@@ -557,6 +577,12 @@ export default function App() {
                   )}
                 </button>
               </div>
+
+              {loading && loadingSeconds >= 5 && (
+                <p className="mt-2 text-[11px] text-center text-slate-500">
+                  First request wakes up the free-tier server (~30–50s). Follow-up audits complete in a few seconds.
+                </p>
+              )}
             </div>
           </div>
 
