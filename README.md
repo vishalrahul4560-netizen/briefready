@@ -3,6 +3,8 @@
 **Live Application:** [https://briefready-eight-orcin.vercel.app](https://briefready-eight-orcin.vercel.app)  
 **Backend API Docs (Swagger):** [https://briefready-api-xc39.onrender.com/docs](https://briefready-api-xc39.onrender.com/docs)
 
+![BriefReady Live Walkthrough](./demo.gif)
+
 ![BriefReady Split-Screen Scoping Workspace](./screenshot.png)
 
 > **Note for Reviewers:** The backend runs on Render's free tier and spins down after 15 minutes of inactivity. The frontend sends an automatic wake-up ping on load, though the very first audit request may still take ~30–50 seconds while the server wakes up; subsequent requests complete in ~3–5 seconds.
