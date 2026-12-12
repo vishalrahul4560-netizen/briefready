@@ -64,3 +64,13 @@ cd frontend
 npm install
 npm run dev
 ```
+
+## Automated Verification Tests
+
+Deterministic unit tests covering the verbatim quote verifier, ungrounded claim blocker, `"To be confirmed"` normalizer, vagueness lexicon scanner, and non-overlapping highlight span resolver live in `backend/tests/test_verifier.py`.
+
+```bash
+cd backend
+pip install pytest
+pytest -v
+```
