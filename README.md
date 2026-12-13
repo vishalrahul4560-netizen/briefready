@@ -2,10 +2,10 @@
 
 *Turn messy client messages into source-grounded briefs, checklists, and sign-off questions — with zero hallucinated scope.*
 
-[![Live App](https://img.shields.io/badge/Live_App-Vercel-0f172a?style=for-the-badge&logo=vercel&logoColor=white)](https://briefready-eight-orcin.vercel.app)
+[![Live App](https://img.shields.io/badge/Live_App-Vercel-2563eb?style=for-the-badge&logo=vercel&logoColor=white)](https://briefready-eight-orcin.vercel.app)
 [![API Docs](https://img.shields.io/badge/Swagger_API-Render-10b981?style=for-the-badge&logo=fastapi&logoColor=white)](https://briefready-api-xc39.onrender.com/docs)
-![React](https://img.shields.io/badge/React-Vite-38bdf8?style=for-the-badge&logo=react&logoColor=0f172a)
-![Python](https://img.shields.io/badge/FastAPI-Pytest_Verified-f59e0b?style=for-the-badge&logo=python&logoColor=0f172a)
+[![React](https://img.shields.io/badge/React-Vite-06b6d4?style=for-the-badge&logo=react&logoColor=white)](./frontend)
+[![Python](https://img.shields.io/badge/FastAPI-Pytest_Verified-f59e0b?style=for-the-badge&logo=python&logoColor=white)](./backend/tests/test_verifier.py)
 
 ---
 
