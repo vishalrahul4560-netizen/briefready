@@ -1,15 +1,24 @@
 # BriefReady — Source-Grounded AI Project Scoping Auditor
 
-**Live Application:** [https://briefready-eight-orcin.vercel.app](https://briefready-eight-orcin.vercel.app)  
-**Backend API Docs (Swagger):** [https://briefready-api-xc39.onrender.com/docs](https://briefready-api-xc39.onrender.com/docs)
+*Turn messy client messages into source-grounded briefs, checklists, and sign-off questions — with zero hallucinated scope.*
 
-**Live 30-Second HD Walkthrough:** [Watch `demo.mp4`](./demo.mp4)
+[![Live App](https://img.shields.io/badge/Live_App-Vercel-0f172a?style=for-the-badge&logo=vercel&logoColor=white)](https://briefready-eight-orcin.vercel.app)
+[![API Docs](https://img.shields.io/badge/Swagger_API-Render-10b981?style=for-the-badge&logo=fastapi&logoColor=white)](https://briefready-api-xc39.onrender.com/docs)
+![React](https://img.shields.io/badge/React-Vite-38bdf8?style=for-the-badge&logo=react&logoColor=0f172a)
+![Python](https://img.shields.io/badge/FastAPI-Pytest_Verified-f59e0b?style=for-the-badge&logo=python&logoColor=0f172a)
+
+---
+
+### Live 30-Second Walkthrough
+
+https://github.com/user-attachments/assets/2805f8a4-f73b-46d7-8df1-77a5342e0504
+
+<details>
+<summary>View Static Split-Screen Workspace Screenshot</summary>
 
 ![BriefReady Split-Screen Scoping Workspace](./screenshot.png)
 
-> **Note for Reviewers:** The backend runs on Render's free tier and spins down after 15 minutes of inactivity. The frontend sends an automatic wake-up ping on load, though the very first audit request may still take ~30–50 seconds while the server wakes up; subsequent requests complete in ~3–5 seconds.
-
----
+</details>
 
 ## Overview
 
