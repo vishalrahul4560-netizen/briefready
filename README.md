@@ -3,7 +3,7 @@
 **Live Application:** [https://briefready-eight-orcin.vercel.app](https://briefready-eight-orcin.vercel.app)  
 **Backend API Docs (Swagger):** [https://briefready-api-xc39.onrender.com/docs](https://briefready-api-xc39.onrender.com/docs)
 
-![BriefReady Live Walkthrough](./demo.gif)
+https://github.com/user-attachments/assets/UNGA-COPIED-ID
 
 ![BriefReady Split-Screen Scoping Workspace](./screenshot.png)
 
